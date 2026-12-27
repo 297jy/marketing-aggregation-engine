@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.2.1</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.marketingdiscount</groupId>
+    <artifactId>marketing-discount-engine</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+
+    <name>marketing-discount-engine</name>
+    <description>营销优惠与用户权益资产引擎，营销活动玩法的上游</description>
+
+    <modules>
+        <module>marketing-discount-shared</module>
+        <module>marketing-discount-client</module>
+        <module>marketing-discount-domain</module>
+        <module>marketing-discount-app</module>
+        <module>marketing-discount-infra</module>
+        <module>marketing-discount-main</module>
+    </modules>
+
+    <properties>
+        <java.version>25</java.version>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>com.marketingdiscount</groupId>
+                <artifactId>marketing-discount-shared</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.marketingdiscount</groupId>
+                <artifactId>marketing-discount-client</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.marketingdiscount</groupId>
+                <artifactId>marketing-discount-domain</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.marketingdiscount</groupId>
+                <artifactId>marketing-discount-app</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.marketingdiscount</groupId>
+                <artifactId>marketing-discount-infra</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+</project>
