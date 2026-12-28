@@ -1,6 +1,0 @@
-package com.marketingdiscount.adapter.web;
-
-import java.time.Instant;
-
-public record ApiError(String code, String message, Instant timestamp) {
-}

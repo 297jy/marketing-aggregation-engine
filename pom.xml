@@ -11,21 +11,21 @@
         <relativePath/>
     </parent>
 
-    <groupId>com.marketingdiscount</groupId>
-    <artifactId>marketing-discount-engine</artifactId>
+    <groupId>com.marketing.aggregation</groupId>
+    <artifactId>marketing-aggregation-engine</artifactId>
     <version>0.1.0-SNAPSHOT</version>
     <packaging>pom</packaging>
 
-    <name>marketing-discount-engine</name>
-    <description>营销优惠与用户权益资产引擎，营销活动玩法的上游</description>
+    <name>marketing-aggregation-engine</name>
+    <description>营销聚合引擎：聚合优惠计算、用户权益资产与优惠流水，是营销活动玩法的上游</description>
 
     <modules>
-        <module>marketing-discount-shared</module>
-        <module>marketing-discount-client</module>
-        <module>marketing-discount-domain</module>
-        <module>marketing-discount-app</module>
-        <module>marketing-discount-infra</module>
-        <module>marketing-discount-main</module>
+        <module>marketing-aggregation-shared</module>
+        <module>marketing-aggregation-client</module>
+        <module>marketing-aggregation-domain</module>
+        <module>marketing-aggregation-app</module>
+        <module>marketing-aggregation-infra</module>
+        <module>marketing-aggregation-main</module>
     </modules>
 
     <properties>
@@ -36,28 +36,28 @@
     <dependencyManagement>
         <dependencies>
             <dependency>
-                <groupId>com.marketingdiscount</groupId>
-                <artifactId>marketing-discount-shared</artifactId>
+                <groupId>com.marketing.aggregation</groupId>
+                <artifactId>marketing-aggregation-shared</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.marketingdiscount</groupId>
-                <artifactId>marketing-discount-client</artifactId>
+                <groupId>com.marketing.aggregation</groupId>
+                <artifactId>marketing-aggregation-client</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.marketingdiscount</groupId>
-                <artifactId>marketing-discount-domain</artifactId>
+                <groupId>com.marketing.aggregation</groupId>
+                <artifactId>marketing-aggregation-domain</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.marketingdiscount</groupId>
-                <artifactId>marketing-discount-app</artifactId>
+                <groupId>com.marketing.aggregation</groupId>
+                <artifactId>marketing-aggregation-app</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.marketingdiscount</groupId>
-                <artifactId>marketing-discount-infra</artifactId>
+                <groupId>com.marketing.aggregation</groupId>
+                <artifactId>marketing-aggregation-infra</artifactId>
                 <version>${project.version}</version>
             </dependency>
         </dependencies>

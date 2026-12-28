@@ -1,10 +1,10 @@
-# 营销优惠引擎：项目记忆
+# 营销聚合引擎：项目记忆
 
 本文件是后续 agent 开发本项目的权威入口。若直接用户指令与本文件冲突，以用户指令为准，并同步更新本文件。运行方式、能力全貌与限制见 [README.md](README.md)。
 
 ## 项目定位
 
-- 名称：`marketing-discount-engine`，独立仓库，GroupId `com.marketingdiscount`，根包 `com.marketingdiscount`。
+- 名称：营销聚合引擎（`marketing-aggregation-engine`），独立仓库，GroupId `com.marketing.aggregation`，根包 `com.marketing.aggregation`。
 - 定位：营销活动玩法的**上游**，统一聚合优惠计算、优惠券展示、用户权益资产（券、折扣卡）和优惠流水；不承载抽奖、签到、Canvas 等玩法编排。
 - 技术栈：Java 25、Spring Boot 4.2.1、Maven Wrapper 3.10.2、Spring MVC、JDBC、Flyway、默认嵌入式 H2。领域层必须是纯 Java。
 - 当前是可运行 MVP；部署到生产前必须补 MySQL、鉴权、自动超时撤销与对账。
@@ -25,7 +25,7 @@
 按层拆 Maven 模块，包内按上下文组织：
 
 ```text
-com.marketingdiscount
+com.marketing.aggregation
 ├── asset      用户权益资产：DiscountAsset 聚合、AssetFacade
 ├── pricing    优惠计算：DiscountQuote 不可变快照、DiscountPricingService、QuoteFacade
 └── ledger     优惠流水：DiscountLedger 聚合、DiscountLedgerFacade
@@ -43,19 +43,19 @@ com.marketingdiscount
 
 ## 关键文件
 
-- 领域模型：`marketing-discount-domain/src/main/java/com/marketingdiscount/{asset,pricing,ledger}/domain`
-- 用例与 Facade：`marketing-discount-app/src/main/java/com/marketingdiscount/{asset,pricing,ledger}/app`
-- JDBC 仓储：`marketing-discount-infra/src/main/java/com/marketingdiscount/{asset,pricing,ledger}/infrastructure/persistence`
-- Flyway：`marketing-discount-main/src/main/resources/db/migration/V1__init_discount_engine.sql`
-- 测试：`marketing-discount-main/src/test/java/com/marketingdiscount/DiscountEngineIntegrationTests.java`（用可变 `MutableClock` 推进时间）
+- 领域模型：`marketing-aggregation-domain/src/main/java/com/marketing/aggregation/{asset,pricing,ledger}/domain`
+- 用例与 Facade：`marketing-aggregation-app/src/main/java/com/marketing/aggregation/{asset,pricing,ledger}/app`
+- JDBC 仓储：`marketing-aggregation-infra/src/main/java/com/marketing/aggregation/{asset,pricing,ledger}/infrastructure/persistence`
+- Flyway：`marketing-aggregation-main/src/main/resources/db/migration/V1__init_discount_engine.sql`
+- 测试：`marketing-aggregation-main/src/test/java/com/marketing/aggregation/DiscountEngineIntegrationTests.java`（用可变 `MutableClock` 推进时间）
 
 ## 常用命令
 
 ```powershell
-cd D:\project\ai-native\marketing-discount-engine
+cd D:\project\ai-native\marketing-aggregation-engine
 .\mvnw.cmd clean verify
 .\mvnw.cmd -q -DskipTests package
-java -jar marketing-discount-main\target\marketing-discount-main-0.1.0-SNAPSHOT.jar
+java -jar marketing-aggregation-main\target\marketing-aggregation-main-0.1.0-SNAPSHOT.jar
 .\scripts\smoke.cmd
 ```
 

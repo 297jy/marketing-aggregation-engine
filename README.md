@@ -1,6 +1,6 @@
-# marketing-discount-engine
+# 营销聚合引擎（marketing-aggregation-engine）
 
-营销优惠与用户权益资产引擎。它位于营销活动玩法的上游，统一承接**优惠计算、优惠券展示、用户权益资产、优惠流水**，让打车等交易场景在“提前预估”和“完单支付”之间保持价格一致。
+营销聚合引擎位于营销活动玩法的上游，聚合**优惠计算、优惠券展示、用户权益资产、优惠流水**，让打车等交易场景在“提前预估”和“完单支付”之间保持价格一致。
 
 > 当前版本是一个可运行的 DDD 参考实现（MVP），使用 Java 25、Spring Boot 4.2.1、Maven 多模块、JDBC 与 Flyway，默认嵌入式 H2 即可启动，不依赖外部基础设施。
 
@@ -65,12 +65,12 @@
 
 | 模块 | 职责 | 依赖 |
 | --- | --- | --- |
-| `marketing-discount-shared` | 金额、强类型 ID、优惠规则、稳定枚举、业务异常 | 仅 JDK |
-| `marketing-discount-client` | 跨上下文和对外 Facade 接口与 DTO | `shared` |
-| `marketing-discount-domain` | 资产、定价、流水的聚合/领域服务/仓储契约/业务不变量 | `shared` |
-| `marketing-discount-app` | 命令执行器、查询执行器、事务边界、Facade 实现、DTO 装配 | `client`、`domain`、`shared`、Spring 事务 |
-| `marketing-discount-infra` | JDBC 仓储、Spring 技术配置 | `app`、`domain`、JDBC |
-| `marketing-discount-main` | 启动类、REST Controller、Flyway 迁移、配置、端到端测试 | 全部模块 |
+| `marketing-aggregation-shared` | 金额、强类型 ID、优惠规则、稳定枚举、业务异常 | 仅 JDK |
+| `marketing-aggregation-client` | 跨上下文和对外 Facade 接口与 DTO | `shared` |
+| `marketing-aggregation-domain` | 资产、定价、流水的聚合/领域服务/仓储契约/业务不变量 | `shared` |
+| `marketing-aggregation-app` | 命令执行器、查询执行器、事务边界、Facade 实现、DTO 装配 | `client`、`domain`、`shared`、Spring 事务 |
+| `marketing-aggregation-infra` | JDBC 仓储、Spring 技术配置 | `app`、`domain`、JDBC |
+| `marketing-aggregation-main` | 启动类、REST Controller、Flyway 迁移、配置、端到端测试 | 全部模块 |
 
 ### 三个限界上下文
 
@@ -89,7 +89,7 @@ asset（用户权益资产）              pricing（优惠计算）
 - `asset` 拥有券/卡聚合和状态机，其他上下文不能直接改资产。
 - `pricing` 只拿到权益的定价快照，不依赖 `asset` 聚合；它不修改资产。
 - `ledger` 通过 `AssetFacade` 锁定/释放/核销/返还资产，通过 `QuoteFacade` 读取报价，不跨上下文访问对方聚合或仓储。
-- 应用编排通过 `AssetFacade`、`QuoteFacade`、`DiscountLedgerFacade` 暴露，营销活动玩法可直接依赖 `marketing-discount-client` 的 Facade，也可以调用 HTTP API。
+- 应用编排通过 `AssetFacade`、`QuoteFacade`、`DiscountLedgerFacade` 暴露，营销活动玩法可直接依赖 `marketing-aggregation-client` 的 Facade，也可以调用 HTTP API。
 
 更完整的设计决策、状态机与扩展点见 [docs/architecture.md](docs/architecture.md)，接口说明见 [docs/api.md](docs/api.md)。
 
@@ -98,13 +98,13 @@ asset（用户权益资产）              pricing（优惠计算）
 需要 JDK 25。仓库自带 Maven Wrapper，无需单独安装 Maven。
 
 ```powershell
-cd D:\project\ai-native\marketing-discount-engine
+cd D:\project\ai-native\marketing-aggregation-engine
 
 # 编译、运行 26 个测试并打包
 .\mvnw.cmd clean verify
 
 # 启动；默认监听 http://127.0.0.1:8090，使用 ./data 下的嵌入式 H2 文件库
-java -jar marketing-discount-main\target\marketing-discount-main-0.1.0-SNAPSHOT.jar
+java -jar marketing-aggregation-main\target\marketing-aggregation-main-0.1.0-SNAPSHOT.jar
 ```
 
 另开一个终端运行完整冒烟脚本（发券 → 查券 → 询价 → 充值 → 支付 → 查流水）：
@@ -124,7 +124,7 @@ Invoke-RestMethod http://127.0.0.1:8090/actuator/health
 | 环境变量 | 默认值 | 说明 |
 | --- | --- | --- |
 | `SERVER_PORT` | `8090` | HTTP 端口 |
-| `DB_URL` | `jdbc:h2:file:./data/marketing-discount;MODE=MySQL;DATABASE_TO_LOWER=TRUE;AUTO_SERVER=TRUE` | JDBC URL |
+| `DB_URL` | `jdbc:h2:file:./data/marketing-aggregation;MODE=MySQL;DATABASE_TO_LOWER=TRUE;AUTO_SERVER=TRUE` | JDBC URL |
 | `DB_DRIVER` | `org.h2.Driver` | JDBC 驱动类 |
 | `DB_USERNAME` / `DB_PASSWORD` | `sa` / 空 | 数据库凭据 |
 | `QUOTE_TTL` | `PT15M` | 报价有效期，ISO-8601 Duration；充值必须在此时间内完成 |
